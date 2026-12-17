@@ -4,7 +4,7 @@ window.VIDEO_CONFIG = {
   // Videos are streamed from Cloudflare R2 as adaptive HLS: BASE/<id>/index.m3u8
   // Leave base empty to show posters only.
   mode: "hls",
-  base: ""
+  base: "https://pub-1fa4d79b55df40eaacdbd6ada4c39f06.r2.dev"
 };
 window.CATEGORIES = [
  {
