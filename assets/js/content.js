@@ -44,6 +44,7 @@ window.TOOLS = [
   ["Seedream", "AI image", "Character and set sheets for animated styles"],
   ["Soul", "AI image", "Believable creator faces for UGC"],
   ["CapCut Pro", "Editing", "Retention edits, captions, sound effects and hook versions"],
+  ["Premiere Pro", "Editing", "Long-form edits, sound mixing and final polish"],
   ["Claude", "AI assistants", "Scripts, briefs and production planning"],
   ["ChatGPT", "AI assistants", "Angle research and hook ideas"],
   ["Higgsfield", "Platforms", "Cinematic motion and camera control in one place"],
