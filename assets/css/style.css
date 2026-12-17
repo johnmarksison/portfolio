@@ -311,3 +311,18 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .nav__mobile[hidden] { display: none; }
 @media (min-width: 1025px) { .nav__mobile { display: none !important; } }
 .brand span { font-family: "Montserrat", var(--sans); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: 14px; }
+/* Smoothness: staggered children, GPU-friendly transitions */
+.h-quote { max-width: 20ch !important; }
+.stagger > * { opacity: 0; translate: 0 18px; transition: opacity .8s var(--ease), translate .8s var(--ease), transform .3s var(--ease), border-color .3s; }
+.reveal.in.stagger > *, .reveal.in .stagger > * { opacity: 1; translate: 0 0; }
+.stagger > *:nth-child(2) { transition-delay: .06s; } .stagger > *:nth-child(3) { transition-delay: .12s; }
+.stagger > *:nth-child(4) { transition-delay: .18s; } .stagger > *:nth-child(5) { transition-delay: .24s; }
+.stagger > *:nth-child(6) { transition-delay: .3s; } .stagger > *:nth-child(7) { transition-delay: .36s; }
+.stagger > *:nth-child(8) { transition-delay: .42s; } .stagger > *:nth-child(n+9) { transition-delay: .48s; }
+.reveal { will-change: opacity, transform; }
+.reveal.in { will-change: auto; }
+.track { -webkit-overflow-scrolling: touch; scroll-behavior: auto; }
+.vframe video { transition: opacity .6s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .stagger > * { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; }
+}

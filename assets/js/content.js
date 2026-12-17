@@ -62,6 +62,6 @@ window.FAQ = [
   ["What formats will I receive?", "Vertical 9:16 MP4s for Meta, TikTok and YouTube Shorts by default, with a version for each hook. Other sizes are available on request."],
   ["How long does a project take?", "It depends on length and style. A short UGC ad moves faster than a multi-scene drama or a long VSL. You'll get a clear timeline with your quote, before any work starts."],
   ["Are revisions included?", "Yes. You review each version and leave notes, and I refine it around your feedback and campaign goals before final delivery."],
-  ["How much experience do you have?", "Three years creating AI video and editing ads across all eight styles in this portfolio."],
+  ["How much experience do you have?", "Two years creating AI video and editing ads across all eight styles in this portfolio."],
   ["Do you work with clients outside the Philippines?", "Yes. I work remotely with brands and agencies worldwide, and I'm on GMT+8 with flexible hours for calls."]
 ];
