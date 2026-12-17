@@ -108,10 +108,24 @@ window.CATEGORIES = [
     "h": 1920
    },
    {
+    "id": "vsl-x1",
+    "tags": "Doctor-led · Circulation · Supplement",
+    "w": 1080,
+    "h": 1930,
+    "src": "media/vsl-x1/index.m3u8"
+   },
+   {
     "id": "vsl-02",
     "tags": "Story · Archival · B-roll",
     "w": 1080,
     "h": 1920
+   },
+   {
+    "id": "vsl-x2",
+    "tags": "Doctor · Men's health · B-roll",
+    "w": 1080,
+    "h": 1920,
+    "src": "media/vsl-x2/index.m3u8"
    },
    {
     "id": "vsl-03",
