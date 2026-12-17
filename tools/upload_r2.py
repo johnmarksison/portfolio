@@ -15,7 +15,7 @@ s3 = boto3.client("s3", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.
 bucket = os.environ["R2_BUCKET"]
 TYPES = {".m3u8": "application/vnd.apple.mpegurl", ".ts": "video/mp2t", ".mp4": "video/mp4"}
 files = []
-for d, _, fs in os.walk(root):
+for d, _, fs in os.walk(root, followlinks=True):
     for f in fs:
         if ".part" in d:
             continue
