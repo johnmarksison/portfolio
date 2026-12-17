@@ -445,18 +445,32 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
     function fallback() { var ta = el("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
   });
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/johnmarksison25@gmail.com";
   $("#contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+    if (f._honey && f._honey.value) return;
     var bad = [];
     if (!name) bad.push(f.name); if (!/^\S+@\S+\.\S+$/.test(email)) bad.push(f.email); if (!msg) bad.push(f.message);
     [f.name, f.email, f.message].forEach(function (x) { x.classList.toggle("is-bad", bad.indexOf(x) > -1); });
     if (bad.length) { bad[0].focus(); toast("Please fill in your name, email and message"); return; }
-    var subject = "New video project from " + name;
-    var bodyTxt = msg + "\n\n— " + name + " (" + email + ")";
-    window.location.href = "mailto:johnmarksison25@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyTxt);
-    toast("Opening your email app…");
+    var btn = $("button[type=submit]", f), label = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = "Sending…";
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name: name, email: email, message: msg, _replyto: email, _subject: "New portfolio inquiry from " + name, _template: "table", _captcha: "false" })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error(j.message || "Send failed"); }); })
+      .then(function () {
+        f.reset(); f.classList.add("is-sent");
+        toast("Message sent. Thank you!");
+      })
+      .catch(function () {
+        toast("Couldn't send right now. Please email me directly.");
+      })
+      .then(function () { btn.disabled = false; btn.innerHTML = label; });
   });
+  $("#formAgain").addEventListener("click", function () { $("#contactForm").classList.remove("is-sent"); });
 
   /* ---------------- Reveal on scroll ---------------- */
   var revs = $$(".reveal");

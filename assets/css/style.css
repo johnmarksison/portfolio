@@ -372,3 +372,11 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .lb__frame { height: auto; width: min(94vw, calc(70vh * var(--arn, .5625))); aspect-ratio: var(--ar, 9 / 16); max-height: none; }
   .lb__meta { white-space: normal; }
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form { position: relative; }
+.form__done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 30px; border-radius: inherit; background: var(--card); opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
+.form.is-sent .form__done { opacity: 1; pointer-events: auto; }
+.form__check { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; color: #120d04; background: linear-gradient(180deg, var(--gold-2), var(--gold)); margin-bottom: 6px; }
+.form__done h3 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.form__done p { margin: 0 0 10px; color: var(--ink-2); max-width: 34ch; }
+.form__done .btn { align-self: center; }
