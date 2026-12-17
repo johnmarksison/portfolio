@@ -454,21 +454,32 @@
     if (!name) bad.push(f.name); if (!/^\S+@\S+\.\S+$/.test(email)) bad.push(f.email); if (!msg) bad.push(f.message);
     [f.name, f.email, f.message].forEach(function (x) { x.classList.toggle("is-bad", bad.indexOf(x) > -1); });
     if (bad.length) { bad[0].focus(); toast("Please fill in your name, email and message"); return; }
-    var btn = $("button[type=submit]", f), label = btn.innerHTML;
+    var btn = $("button[type=submit]", f), label = btn.innerHTML, note = $(".form__note", f), noteTxt = note.textContent;
     btn.disabled = true; btn.innerHTML = "Sending…";
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ name: name, email: email, message: msg, _replyto: email, _subject: "New portfolio inquiry from " + name, _template: "table", _captcha: "false" })
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error(j.message || "Send failed"); }); })
+    var slow = setTimeout(function () { note.textContent = "Still sending, this can take up to a minute…"; }, 6000);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var kill = setTimeout(function () { if (ctrl) ctrl.abort(); }, 75000);
+    // Simple (form-encoded) request: no CORS preflight, so it's twice as fast as JSON.
+    var data = new URLSearchParams();
+    data.append("name", name); data.append("email", email); data.append("message", msg);
+    data.append("_replyto", email); data.append("_subject", "New portfolio inquiry from " + name);
+    data.append("_template", "table"); data.append("_captcha", "false");
+    fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: data, signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error(j.message || "Send failed"); }); })
       .then(function () {
         f.reset(); f.classList.add("is-sent");
         toast("Message sent. Thank you!");
       })
       .catch(function () {
-        toast("Couldn't send right now. Please email me directly.");
+        note.innerHTML = 'Couldn\'t send right now. Please email <a href="mailto:johnmarksison25@gmail.com">johnmarksison25@gmail.com</a> or message me on WhatsApp.';
+        toast("Couldn't send. Please try email or WhatsApp.");
+        noteTxt = null;
       })
-      .then(function () { btn.disabled = false; btn.innerHTML = label; });
+      .then(function () {
+        clearTimeout(slow); clearTimeout(kill);
+        btn.disabled = false; btn.innerHTML = label;
+        if (noteTxt) note.textContent = noteTxt;
+      });
   });
   $("#formAgain").addEventListener("click", function () { $("#contactForm").classList.remove("is-sent"); });
 

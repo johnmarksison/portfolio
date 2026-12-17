@@ -380,3 +380,4 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .form__done h3 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
 .form__done p { margin: 0 0 10px; color: var(--ink-2); max-width: 34ch; }
 .form__done .btn { align-self: center; }
+.form__note a { color: var(--gold); text-decoration: underline; }
