@@ -55,7 +55,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .nav--scrolled, .nav--open { background: rgba(7,6,8,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line-2); }
 .nav__inner { width: min(var(--wrap), 100% - 48px); margin: auto; height: 74px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; margin-right: auto; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+.brand img { width: 36px; height: 36px; }
 .nav__links { display: flex; gap: 28px; font-size: 14px; color: var(--ink-2); }
 .nav__links a { position: relative; transition: color .2s; }
 .nav__links a:hover, .nav__links a.active { color: var(--ink); }
@@ -88,10 +88,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 /* ---------- Hero ---------- */
 .hero { padding-top: 130px; }
 .hero__grid { display: grid; grid-template-columns: 5fr 8fr; gap: 22px; }
-.profile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 34px; min-height: 620px;
+.profile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; min-height: 620px; isolation: isolate;
   background: radial-gradient(90% 60% at 20% 0%, rgba(120,90,160,.12), transparent 60%), radial-gradient(80% 50% at 100% 100%, rgba(214,183,122,.08), transparent 60%), var(--card); }
-.profile__photo { width: min(260px, 72%); aspect-ratio: 1; border-radius: 50%; padding: 5px; background: conic-gradient(from 200deg, var(--gold), rgba(214,183,122,.15), var(--gold-2), rgba(214,183,122,.2), var(--gold)); box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 80px rgba(214,183,122,.12); }
-.profile__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--bg); }
+.profile__photo { position: absolute; inset: 0; z-index: -1; }
+.profile__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.profile__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,12,15,0) 45%, rgba(13,12,15,.75) 72%, var(--card) 92%); }
 .profile__name { font-size: clamp(34px, 3.6vw, 46px); letter-spacing: -.04em; line-height: 1; margin: 0 0 10px; }
 .profile__role { color: var(--ink-2); margin: 0 0 18px; font-size: 17px; }
 .status, .pill { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); margin: 0; }
@@ -239,7 +240,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 
 /* ---------- Contact ---------- */
 .contact-sec { background: radial-gradient(50% 60% at 30% 40%, rgba(120,90,160,.06), transparent 70%); }
-.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: stretch; }
 .contact .sub { margin-bottom: 30px; }
 .cards { display: grid; gap: 10px; max-width: 440px; }
 .ccard { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 16px 20px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--card); transition: all .3s var(--ease); }
@@ -250,14 +251,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .ccard strong { font-size: 15.5px; overflow-wrap: anywhere; }
 .ccard em { font-family: var(--mono); font-style: normal; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); transition: color .25s; }
 .ccard:hover em, .ccard.is-copied em { color: var(--gold); }
-.form { padding: 30px; display: grid; gap: 16px; }
+.form { padding: 30px; display: flex; flex-direction: column; gap: 16px; height: 100%; }
+.form__msg { flex: 1; display: flex !important; flex-direction: column; }
+.form__msg textarea { flex: 1; min-height: 160px; }
+.form__foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form label { display: grid; gap: 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 .form input, .form textarea { font: 15px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); background: rgba(0,0,0,.25); border: 1px solid var(--line-2); border-radius: 14px; padding: 14px 16px; resize: vertical; transition: border-color .25s; }
 .form input::placeholder, .form textarea::placeholder { color: var(--ink-3); }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--gold); }
 .form .is-bad { border-color: #d79a86; }
-.form .btn { justify-self: start; }
+.form .btn { align-self: flex-start; }
 .form__note { margin: 0; font-size: 13px; color: var(--ink-3); }
 
 /* ---------- Footer / toast ---------- */
@@ -274,8 +278,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   .nav__toggle { display: flex; }
   .nav__inner > .btn { display: none; }
   .hero__grid, .about, .stages, .faq, .contact { grid-template-columns: 1fr; }
-  .profile { min-height: 0; flex-direction: row; align-items: center; gap: 28px; }
-  .profile__photo { width: 200px; flex-shrink: 0; }
+  .profile { min-height: 560px; }
   .idcard, .stage, .faq .sec-head { position: static; }
   .tools { grid-template-columns: repeat(3, 1fr); }
   .about { gap: 36px; }
@@ -284,8 +287,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   :root { --card-h: min(68vh, 520px); --radius: 18px; }
   .wrap, .nav__inner { width: calc(100% - 36px); }
   .hero { padding-top: 96px; }
-  .profile { flex-direction: column; align-items: flex-start; padding: 26px; }
-  .profile__photo { width: 220px; align-self: center; }
+  .profile { min-height: 520px; padding: 26px; }
   .mini-grid, .journey, .metrics { grid-template-columns: 1fr 1fr; }
   .mini-grid .mini:last-child { grid-column: 1 / -1; }
   .facts { grid-template-columns: 1fr 1fr; }
@@ -308,3 +310,4 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 }
 .nav__mobile[hidden] { display: none; }
 @media (min-width: 1025px) { .nav__mobile { display: none !important; } }
+.brand span { font-family: "Montserrat", var(--sans); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: 14px; }
