@@ -166,7 +166,9 @@
   var MAX_LOADED = 14;
   var hlsLoading = null;
 
-  function srcFor(id) { return cfg.mode === "hls" ? cfg.base + "/" + id + "/index.m3u8" : cfg.base + "/" + id + ".mp4"; }
+  var srcOverride = {};
+  (window.CATEGORIES || []).forEach(function (c) { c.videos.forEach(function (v) { if (v.src) srcOverride[v.id] = v.src; }); });
+  function srcFor(id) { if (srcOverride[id]) return srcOverride[id]; return cfg.mode === "hls" ? cfg.base + "/" + id + "/index.m3u8" : cfg.base + "/" + id + ".mp4"; }
   function loadHlsLib() {
     if (window.Hls) return Promise.resolve(window.Hls);
     if (!hlsLoading) hlsLoading = new Promise(function (res, rej) {
