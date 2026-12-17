@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Montserrat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -230,10 +230,36 @@
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="lb__backdrop" data-close></div>
+  <div class="lb__stage">
+    <button class="lb__close" data-close aria-label="Close player">✕</button>
+    <button class="lb__nav lb__nav--prev" data-step="-1" aria-label="Previous video">←</button>
+    <div class="lb__box">
+      <div class="lb__frame" id="lbFrame">
+        <video id="lbVideo" playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+        <button class="lb__big" id="lbBig" aria-label="Play">▶</button>
+        <span class="lb__spin" aria-hidden="true"></span>
+      </div>
+      <div class="lb__bar">
+        <button class="lb__btn" id="lbPlay" aria-label="Pause">❚❚</button>
+        <span class="lb__time" id="lbCur">0:00</span>
+        <div class="lb__seek" id="lbSeek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="lb__buf" id="lbBuf"></span><span class="lb__prog" id="lbProg"></span><span class="lb__knob" id="lbKnob"></span>
+        </div>
+        <span class="lb__time" id="lbDur">0:00</span>
+        <button class="lb__btn" id="lbMute" aria-label="Mute">🔊</button>
+      </div>
+      <p class="lb__meta" id="lbMeta"></p>
+    </div>
+    <button class="lb__nav lb__nav--next" data-step="1" aria-label="Next video">→</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/videos.js?v=5"></script>
-<script src="assets/js/content.js?v=5"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/videos.js?v=6"></script>
+<script src="assets/js/content.js?v=6"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
