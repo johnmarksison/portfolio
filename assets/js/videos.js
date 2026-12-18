@@ -35,8 +35,8 @@ window.CATEGORIES = [
     "src": "media/ugc-x2/index.m3u8"
    },
    {
-    "id": "ugc-02",
-    "tags": "Poolside · Lifestyle · Supplement",
+    "id": "ugc-03",
+    "tags": "In-car · Skincare · Demo",
     "w": 1080,
     "h": 1920
    },
@@ -46,12 +46,6 @@ window.CATEGORIES = [
     "w": 1080,
     "h": 1920,
     "src": "media/ugc-x3/index.m3u8"
-   },
-   {
-    "id": "ugc-03",
-    "tags": "In-car · Skincare · Demo",
-    "w": 1080,
-    "h": 1920
    },
    {
     "id": "ugc-04",
@@ -80,6 +74,12 @@ window.CATEGORIES = [
    {
     "id": "ugc-08",
     "tags": "Duet · Expert · Explainer",
+    "w": 1080,
+    "h": 1920
+   },
+   {
+    "id": "ugc-02",
+    "tags": "Poolside · Lifestyle · Supplement",
     "w": 1080,
     "h": 1920
    },
