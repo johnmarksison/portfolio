@@ -21,10 +21,31 @@ window.CATEGORIES = [
     "h": 1920
    },
    {
+    "id": "ugc-x1",
+    "tags": "Comment reply · Skincare · Demo",
+    "w": 1080,
+    "h": 1920,
+    "src": "media/ugc-x1/index.m3u8"
+   },
+   {
+    "id": "ugc-x2",
+    "tags": "Testimonial · Haircare · Ingredients",
+    "w": 1080,
+    "h": 1920,
+    "src": "media/ugc-x2/index.m3u8"
+   },
+   {
     "id": "ugc-02",
     "tags": "Poolside · Lifestyle · Supplement",
     "w": 1080,
     "h": 1920
+   },
+   {
+    "id": "ugc-x3",
+    "tags": "Testimonial · Skincare · Results",
+    "w": 1080,
+    "h": 1920,
+    "src": "media/ugc-x3/index.m3u8"
    },
    {
     "id": "ugc-03",
